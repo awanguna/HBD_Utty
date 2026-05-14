@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Putri Raisah Ulang Tahun 🎂</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Arial', sans-serif;
+}
+body {
+  overflow: hidden;
+  background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+}
+.slide {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transition: transform 0.7s ease-in-out;
+}
+.slide h1 {
+  font-size: 28px;
+  color: #d6336c;
+  margin-bottom: 15px;
+}
+.slide h2 {
+  font-size: 24px;
+  color: #e64980;
+  margin-bottom: 15px;
+}
+.slide p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #444;
+  background: rgba(255, 255, 255, 0.75);
+  padding: 15px;
+  border-radius: 15px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+.ikon-besar {
+  font-size: 50px;
+  margin: 10px 0;
+}
+.tombol-lanjut {
+  margin-top: 25px;
+  background: #ff6b6b;
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+  z-index: 99;
+}
+.tombol-lanjut:active {
+  transform: scale(0.92);
+}
+
+/* Animasi Jatuh */
+.animasi-jatuh {
+  position: absolute;
+  top: -40px;
+  font-size: 28px;
+  animation: jatuh 5s linear infinite;
+  pointer-events: none;
+}
+@keyframes jatuh {
+  0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(360deg); opacity: 0.2; }
+}
+
+/* Gaya Video */
+.video-ucapan {
+  width: 85%;
+  max-width: 300px;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+  margin: 15px 0;
+  border: 4px solid white;
+}
+
+/* Posisi Awal Slide */
+#slide2, #slide3, #slide4 {
+  transform: translateX(100%);
+}
+</style>
+</head>
+<body>
+
+
+<!-- Slide 1 -->
+<div class="slide" id="slide1" style="background: linear-gradient(135deg, #ffd166 0%, #f15bb5 100%);">
+  <h1>✨ SELAMAT ULANG TAHUN ✨</h1>
+  <div class="ikon-besar">🎂🎈</div>
+  <h2>Putri Raisah</h2>
+  <p>Wih, Utty udah tanbah tua dan makin besar aja nih! 🤩<br>
+  Selamat ulang tahun ya Utti Cantik! <br>
+  Makin pinter, makin rajin, jangan nakal-nakal ya!</p>
+  <button class="tombol-lanjut" onclick="gantiSlide(1,2)">Lanjut ➡️</button>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide" id="slide2" style="background: linear-gradient(135deg, #ffd166 0%, #f15bb5 100%);">
+  <h1>🤲 DOA & HARAPAN 🤲</h1>
+  <div class="ikon-besar">📚✨</div>
+  <p>Semoga panjang umur, sehat selalu ya.<br>
+  Sekolah makin pintar, nilainya bagus semua.<br>
+  Nanti kalau sudah sukses, jangan lupa traktir ya wkwk 😂</p>
+  <button class="tombol-lanjut" onclick="gantiSlide(2,3)">Lanjut ➡️</button>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide" id="slide3" style="background: linear-gradient(135deg, #ffd166 0%, #f15bb5 100%);">
+  <h1>🍰 PESAN Khusus 🍰</h1>
+  <div class="ikon-besar">🍕🍭</div>
+  <p>Jangan lupa tetap Jaga Sholat ya.<br>
+  Rajin bantu Mama di rumah.<br>
+  Dan yang paling penting...<br>
+  Ditunggu NASU PALEKKO yang banyak ya! 😜</p>
+  <button class="tombol-lanjut" onclick="gantiSlide(3,4)">Lihat Kejutan 🎉</button>
+</div>
+
+<!-- Slide 4 (Terakhir dengan Video Joget) -->
+<div class="slide" id="slide4" style="background: linear-gradient(135deg, #ffd166 0%, #f15bb5 100%);">
+  <h1>🎊 SELAMAT BERTAMBAH USIA 🎊</h1>
+  
+ <video class="video-ucapan" controls autoplay muted loop>
+    <source src="./Video.mp4" type="video/mp4">
+    
+  </video>
+
+  <p style="background: rgba(255,255,255,0.85); font-weight: bold;">
+    Putri Raisah yang manis,<br>
+    Semoga Murah Rejeki hingga Kaya Raya<br>
+    Dari: Gibran / Arsy ❤️
+  </p>
+  
+  <div id="areaAnimasi"></div>
+</div>
+
+<script>
+function gantiSlide(dari, ke) {
+  document.getElementById('slide'+dari).style.transform = 'translateX(-100%)';
+  document.getElementById('slide'+ke).style.transform = 'translateX(0)';
+  
+  if(ke === 4) {
+    buatAnimasiJatuh();
+  }
+}
+
+function buatAnimasiJatuh() {
+  const area = document.getElementById('areaAnimasi');
+  const benda = ['🎁','🎈','🌸','🍫','🍭','🍕','✨','🎀','🦋','🍦'];
+  const jumlah = 45;
+
+  for(let i = 0; i < jumlah; i++) {
+    const elemen = document.createElement('div');
+    elemen.className = 'animasi-jatuh';
+    elemen.innerText = benda[Math.floor(Math.random() * benda.length)];
+    elemen.style.left = Math.random() * 100 + 'vw';
+    elemen.style.animationDelay = Math.random() * 6 + 's';
+    elemen.style.animationDuration = (3 + Math.random() * 4) + 's';
+    area.appendChild(elemen);
+  }
+}
+</script>
+
+</body>
+</html>
